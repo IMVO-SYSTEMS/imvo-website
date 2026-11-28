@@ -31,9 +31,9 @@ function Logo({ light = false, small = false }: { light?: boolean; small?: boole
   return <span className={`${styles.logo} ${light ? styles.logoLight : ""} ${small ? styles.logoSmall : ""}`}><img src="/domicile/app/domicile-lockup.png" alt="DŌMICILE — Property Management by IMVO Group" width="2000" height="2000" /></span>;
 }
 const sampleBuildings = [
-  { name: "Nyarutarama Residence", area: "Nyarutarama, Kigali", status: "Good condition", image: "/chosen/casa-vento.webp" },
-  { name: "Kacyiru Townhouses", area: "Kacyiru, Kigali", status: "Care in progress", image: "/chosen/casa-palma.webp" },
-  { name: "Kibagabaga Apartments", area: "Kibagabaga, Kigali", status: "Visit scheduled", image: "/chosen/virunga-residence.webp" },
+  { name: "Sample Residence A", area: "Illustrative property", status: "Good condition", image: "/chosen/casa-vento.webp" },
+  { name: "Sample Townhouses", area: "Illustrative property", status: "Care in progress", image: "/chosen/casa-palma.webp" },
+  { name: "Sample Apartments", area: "Illustrative property", status: "Visit scheduled", image: "/chosen/virunga-residence.webp" },
 ];
 function PortfolioPreview({ owner = false }: { owner?: boolean }) {
   return <div className={`${styles.portfolioPreview} ${owner ? styles.ownerPreview : ""}`}>
@@ -47,7 +47,7 @@ function PortfolioPreview({ owner = false }: { owner?: boolean }) {
   </div>;
 }
 function PhonePreview() {
-  return <div className={styles.phoneFrame}><div className={styles.phoneSpeaker} /><div className={styles.phoneScreen}><div className={styles.phoneTop}><Logo small /><span>MO</span></div><small className={styles.phoneEyebrow}>YOUR PROPERTY SPACE</small><h3>A clear view,<br />wherever you are.</h3><div className={styles.phoneMetrics}><div><Icon name="home" size={15} /><b>3</b><small>Properties</small></div><div><Icon name="care" size={15} /><b>2</b><small>Requests</small></div></div><div className={styles.phoneProperty}><img src="/chosen/casa-vento.webp" alt="Illustrative property in the owner app" width="280" height="120" /><b>Nyarutarama Residence</b><span><i /> Good condition</span></div><div className={styles.phoneApproval}><span><Icon name="check" size={15} /> YOUR DECISION</span><b>Review a care quotation</b><small>See the scope before work begins.</small><div>View quotation <Icon name="arrow" size={12} /></div></div><div className={styles.phoneNav}>{(["home", "care", "buildings", "bell"] as IconName[]).map((name, i) => <span key={name}><Icon name={name} size={17} /><small>{["Home", "Care", "Properties", "Inbox"][i]}</small></span>)}</div></div></div>;
+  return <div className={styles.phoneFrame}><div className={styles.phoneSpeaker} /><div className={styles.phoneScreen}><div className={styles.phoneTop}><Logo small /><span>MO</span></div><small className={styles.phoneEyebrow}>YOUR PROPERTY SPACE</small><h3>A clear view,<br />wherever you are.</h3><div className={styles.phoneMetrics}><div><Icon name="home" size={15} /><b>3</b><small>Properties</small></div><div><Icon name="care" size={15} /><b>2</b><small>Requests</small></div></div><div className={styles.phoneProperty}><img src="/chosen/casa-vento.webp" alt="Illustrative property in the owner app" width="280" height="120" /><b>Sample Residence A</b><span><i /> Good condition</span></div><div className={styles.phoneApproval}><span><Icon name="check" size={15} /> YOUR DECISION</span><b>Review a care quotation</b><small>See the scope before work begins.</small><div>View quotation <Icon name="arrow" size={12} /></div></div><div className={styles.phoneNav}>{(["home", "care", "buildings", "bell"] as IconName[]).map((name, i) => <span key={name}><Icon name={name} size={17} /><small>{["Home", "Care", "Properties", "Inbox"][i]}</small></span>)}</div></div></div>;
 }
 const defaultFaqs = [
   { question: "Can DŌMICILE help while I am outside Rwanda?", answer: "Yes. IMVO can discuss local property oversight and care with owners who live abroad or away from Kigali. The service scope, access and reporting arrangements are agreed with you before care begins." },
