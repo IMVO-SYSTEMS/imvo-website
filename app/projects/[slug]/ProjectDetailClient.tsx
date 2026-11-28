@@ -68,7 +68,7 @@ export default function ProjectDetailClient({
     );
   }
 
-  const galleryImages = Array.from(new Set([project.cover, ...project.images]));
+  const galleryImages = Array.from(new Set(project.images)).filter(src => src.split(/[?#]/)[0] !== project.cover.split(/[?#]/)[0]);
 
   const floorPlans =
     project.drawings && project.drawings.length > 0
@@ -431,7 +431,7 @@ export default function ProjectDetailClient({
           </motion.div>
 
           {/* 3. GALLERY */}
-          <ProjectGallery images={galleryImages} title={project.title} />
+          {galleryImages.length > 0 && <ProjectGallery images={galleryImages} title={project.title} />}
         </div>
       </section>
 
