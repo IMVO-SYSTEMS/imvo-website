@@ -271,13 +271,19 @@ export async function getAllProjects(): Promise<Project[]> {
   const reviewedCoverPairs = [
     { primary: "project-01", primaryCover: "/p01-01.png", duplicate: "project-02", duplicateCover: "/p02-1.png" },
     { primary: "project-09", primaryCover: "/p09-1.png", duplicate: "project-14", duplicateCover: "/p14-1.png" },
-    { primary: "project-25", primaryCover: "/p25-1.jpg", duplicate: "project-30", duplicateCover: "/project-030.jpg" },
+    { primary: "project-03", primaryCover: "/p03-1.png", duplicate: "project-27", duplicateCover: "/p27-1.png", alternateView: true },
+    { primary: "project-07", primaryCover: "/p07-1.png", duplicate: "project-08", duplicateCover: "/p08-1.jpg", alternateView: true },
+    { primary: "project-25", primaryCover: "/p25-1.jpg", duplicate: "project-30", duplicateCover: "/project-030.jpg", alternateView: true },
   ];
   const heldSlugs = new Set<string>();
+  const verifiedAlternateViews = new Map<string, string[]>();
   for (const pair of reviewedCoverPairs) {
     if (sortedProjects.some(p => p.slug === pair.primary && imageKey(p.cover) === pair.primaryCover)
         && sortedProjects.some(p => p.slug === pair.duplicate && imageKey(p.cover) === pair.duplicateCover)) {
       heldSlugs.add(pair.duplicate);
+      if ("alternateView" in pair && pair.alternateView) {
+        verifiedAlternateViews.set(pair.primary, [...(verifiedAlternateViews.get(pair.primary) || []), pair.duplicateCover]);
+      }
     }
   }
   const seenCovers = new Set<string>();
@@ -311,7 +317,7 @@ export async function getAllProjects(): Promise<Project[]> {
     const summary = project.slug === "project-01" && project.summary === "A residential design study focused on spatial clarity, proportion, privacy, and long-term architectural value."
       ? "A boutique hotel and residences concept exploring hospitality and residential design."
       : project.summary;
-    return { ...project, summary, images: [project.cover, ...images] };
+    return { ...project, summary, images: Array.from(new Set([project.cover, ...images, ...(verifiedAlternateViews.get(project.slug) || [])])) };
   });
 }
 
