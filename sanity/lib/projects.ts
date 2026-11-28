@@ -279,6 +279,9 @@ export async function getAllProjects(): Promise<Project[]> {
       const key = imageKey(src);
       if (seen.has(key)) return false;
       seen.add(key);
+      // These legacy files are explicitly named for the VERDÉA project,
+      // and were copied into the unrelated project-13 fallback gallery.
+      if (project.slug === "project-01" && ["/p01-02.jpg", "/p01-03.jpg", "/chosen/verdea-2.png"].includes(key)) return true;
       return (owners.get(key)?.size ?? 0) <= 1;
     });
     const summary = project.slug === "project-01" && project.summary === "A residential design study focused on spatial clarity, proportion, privacy, and long-term architectural value."
