@@ -225,16 +225,7 @@ export async function getAllProjects(): Promise<Project[]> {
   }));
   const sanityProjects = await getSanityProjects();
 
-  // The published CMS is the catalogue's source of truth. The large legacy
-  // local catalogue contains illustrative stand-ins, including mismatched
-  // descriptions and repeated images. Keep only the two commissioned
-  // image galleries as local fallbacks if not yet published in Sanity.
-  const galleryFallbackSlugs = new Set([
-    "ev-hub-kigali",
-    "domus-aurea-residence",
-  ]);
-  // Preserve the established catalogue if CMS is temporarily unreachable.
-  // CMS records still replace matching local slugs when available.
+  // Preserve all catalogue records; CMS replaces local records with the same slug.
   const source = [
     ...localProjects,
     ...sanityProjects,
@@ -251,8 +242,8 @@ export async function getAllProjects(): Promise<Project[]> {
     });
   }
   const seenTitles = new Set<string>();
-  return Array.from(bySlug.values()).reverse().filter((project) => {
-    const key = project.title.trim().toLocaleLowerCase().replace(/\\s+/g, " ");
+  const uniqueProjects = Array.from(bySlug.values()).reverse().filter((project) => {
+    const key = project.title.trim().toLocaleLowerCase().replace(/\s+/g, " ");
     if (seenTitles.has(key)) return false;
     seenTitles.add(key);
     return true;
@@ -268,6 +259,32 @@ export async function getAllProjects(): Promise<Project[]> {
     const orderDifference = (left.order ?? 100) - (right.order ?? 100);
     if (orderDifference !== 0) return orderDifference;
     return right.year.localeCompare(left.year);
+  });
+  // Image identity ignores CDN resizing parameters. Do not present an image as
+  // evidence of multiple distinct projects. Ambiguous gallery assignments are
+  // withheld, not deleted; original CMS records and files remain available.
+  const imageKey = (src: string) => src.split(/[?#]/)[0];
+  const owners = new Map<string, Set<string>>();
+  for (const project of uniqueProjects) {
+    for (const src of [project.cover, ...project.images]) {
+      const key = imageKey(src);
+      const set = owners.get(key) || new Set<string>();
+      set.add(project.slug);
+      owners.set(key, set);
+    }
+  }
+  return uniqueProjects.map(project => {
+    const seen = new Set<string>([imageKey(project.cover)]);
+    const images = project.images.filter(src => {
+      const key = imageKey(src);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return (owners.get(key)?.size ?? 0) <= 1;
+    });
+    const summary = project.slug === "project-01" && project.summary === "A residential design study focused on spatial clarity, proportion, privacy, and long-term architectural value."
+      ? "A boutique hotel and residences concept exploring hospitality and residential design."
+      : project.summary;
+    return { ...project, summary, images: [project.cover, ...images] };
   });
 }
 
