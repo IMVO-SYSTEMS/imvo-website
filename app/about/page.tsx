@@ -8,6 +8,7 @@ import { mergeCmsMetadata } from "@/app/lib/cmsMetadata";
 import type { AboutPageContent } from "@/sanity/types/siteContent";
 
 export const revalidate = 300;
+const SHOW_PUBLIC_TEAM = false; // Temporary public visibility switch; restore to true when approved.
 
 const fallbackMetadata: Metadata = {
   title: "About",
@@ -39,7 +40,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function AboutPage() {
   const [content, structuredTeam] = await Promise.all([
     getAboutPageContent(),
-    getTeamMembers(),
+    SHOW_PUBLIC_TEAM ? getTeamMembers() : Promise.resolve([]),
   ]);
 
   const testimonials = (content?.testimonials || [])
@@ -69,13 +70,14 @@ export default async function AboutPage() {
 
   const resolvedContent: AboutPageContent = {
     ...(content || {}),
-    teamMembers: structuredTeam.length ? structuredTeam : content?.teamMembers,
+    teamMembers: SHOW_PUBLIC_TEAM ? (structuredTeam.length ? structuredTeam : content?.teamMembers) : [],
+    cultureImage: SHOW_PUBLIC_TEAM ? content?.cultureImage : undefined,
     testimonials: renderedTestimonials,
   };
 
   return (
     <>
-      <AboutPageClient content={resolvedContent} />
+      <AboutPageClient content={resolvedContent} showTeam={SHOW_PUBLIC_TEAM} />
       <AboutTestimonialsController hasTestimonials={renderedTestimonials.length > 0} />
     </>
   );
