@@ -7,19 +7,20 @@ import type { HomePageContent } from "@/sanity/types/siteContent";
 import type { StudioReview } from "./studio-canvas/StudioTestimonials";
 
 export const revalidate = 300;
+const SHOW_PUBLIC_TEAM = false; // Temporary public visibility switch; restore to true when approved.
 
 export default async function HomePage() {
   const [content, featuredProjects, allProjects, structuredTeam, controls, structuredReviews, aboutContent] = await Promise.all([
     getHomePageContent(),
     getFeaturedProjects(3),
     getAllProjects(),
-    getTeamMembers(),
+    SHOW_PUBLIC_TEAM ? getTeamMembers() : Promise.resolve([]),
     getHomePageControls(),
     getTestimonials(),
     getAboutPageContent(),
   ]);
 
-  const resolvedContent: HomePageContent | null = structuredTeam.length
+  const resolvedContent: HomePageContent | null = !SHOW_PUBLIC_TEAM ? (content ? { ...content, teamMembers: [] } : null) : structuredTeam.length
     ? { ...(content || {}), teamMembers: structuredTeam }
     : content;
   // Publish only genuine approved feedback, without placeholder client identities.
@@ -31,5 +32,5 @@ export default async function HomePage() {
         quote:r.text!,author:r.author!,role:r.role,company:r.company,source:r.source
       }));
   const resolvedReviews = reviews.length ? reviews : archivedAboutTestimonials.map(r=>({quote:r.text,author:r.author,source:r.date==="Client Review"?"Archived About page":r.date}));
-  return <StudioCanvas content={resolvedContent} projects={allProjects} featuredProjects={featuredProjects} controls={controls} reviews={resolvedReviews} />;
+  return <StudioCanvas content={resolvedContent} projects={allProjects} featuredProjects={featuredProjects} controls={SHOW_PUBLIC_TEAM ? controls : { ...controls, showTeam: false }} reviews={resolvedReviews} />;
 }
