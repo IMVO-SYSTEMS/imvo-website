@@ -242,7 +242,7 @@ export async function getAllProjects(): Promise<Project[]> {
     });
   }
   const seenTitles = new Set<string>();
-  const uniqueProjects = Array.from(bySlug.values()).reverse().filter((project) => {
+  const sortedProjects = Array.from(bySlug.values()).reverse().filter((project) => {
     const key = project.title.trim().toLocaleLowerCase().replace(/\s+/g, " ");
     if (seenTitles.has(key)) return false;
     seenTitles.add(key);
@@ -264,6 +264,30 @@ export async function getAllProjects(): Promise<Project[]> {
   // evidence of multiple distinct projects. Ambiguous gallery assignments are
   // withheld, not deleted; original CMS records and files remain available.
   const imageKey = (src: string) => src.split(/[?#]/)[0];
+  // Browser contact-sheet review (2026-11-28): different legacy filenames
+  // display identical covers, or visibly the same architectural design.
+  // Retain one representative while ownership is reviewed. Only suppress the
+  // known legacy cover; a corrected CMS cover can restore the listing.
+  const reviewedCoverPairs = [
+    { primary: "project-01", primaryCover: "/p01-01.png", duplicate: "project-02", duplicateCover: "/p02-1.png" },
+    { primary: "project-09", primaryCover: "/p09-1.png", duplicate: "project-14", duplicateCover: "/p14-1.png" },
+    { primary: "project-25", primaryCover: "/p25-1.jpg", duplicate: "project-30", duplicateCover: "/project-030.jpg" },
+  ];
+  const heldSlugs = new Set<string>();
+  for (const pair of reviewedCoverPairs) {
+    if (sortedProjects.some(p => p.slug === pair.primary && imageKey(p.cover) === pair.primaryCover)
+        && sortedProjects.some(p => p.slug === pair.duplicate && imageKey(p.cover) === pair.duplicateCover)) {
+      heldSlugs.add(pair.duplicate);
+    }
+  }
+  const seenCovers = new Set<string>();
+  const uniqueProjects = sortedProjects.filter(project => {
+    if (heldSlugs.has(project.slug)) return false;
+    const key = imageKey(project.cover);
+    if (seenCovers.has(key)) return false;
+    seenCovers.add(key);
+    return true;
+  });
   const owners = new Map<string, Set<string>>();
   for (const project of uniqueProjects) {
     for (const src of [project.cover, ...project.images]) {
