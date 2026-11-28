@@ -108,7 +108,7 @@ const expansionRoutes = [
   { name: "Republic of Congo", left: 30.0, top: 36.0 },
 ];
 
-const RegionalReach = ({ content }: { content?: AboutPageContent | null }) => {
+const RegionalReach = ({ content, showTeam = true }: { content?: AboutPageContent | null; showTeam?: boolean }) => {
   const rwanda = regionalCountries.find((item) => item.name === "Rwanda")!;
 
   const curvedPath = (to: { left: number; top: number }, curve = 10) => {
@@ -461,7 +461,7 @@ export default function AboutPageClient({ content }: { content?: AboutPageConten
 {/* REGIONAL REACH */}
 <RegionalReach content={content} />
       {/* 4. STUDIO CULTURE & TEAM PHOTO */}
-      <section className="mobilePad" style={{ padding: "96px 0", background: "var(--sc-bg)", position: "relative", zIndex: 10 }}>
+      {showTeam && (<section className="mobilePad" style={{ padding: "96px 0", background: "var(--sc-bg)", position: "relative", zIndex: 10 }}>
         <div className="containerWide">
           <div className="mobileStack" style={{ display: "flex", flexWrap: "wrap", gap: "60px", alignItems: "center" }}>
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-100px" }} transition={transition} style={{ flex: "1 1 350px", maxWidth: "500px" }}>
@@ -478,7 +478,7 @@ export default function AboutPageClient({ content }: { content?: AboutPageConten
             </motion.div>
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* 5. PILLAR 01: BUILT ENVIRONMENT DESIGN */}
       <section className="mobilePad" style={{ padding: "112px 0", borderTop: "1px solid color-mix(in srgb, var(--sc-ink) 5%, transparent)", position: "relative", zIndex: 10 }}>
@@ -580,7 +580,7 @@ export default function AboutPageClient({ content }: { content?: AboutPageConten
       </section>
 
       {/* 9. SINGLE LINE LEADERSHIP DIRECTORY */}
-      <section className="mobilePad" style={{ padding: "96px 0", borderTop: "1px solid color-mix(in srgb, var(--sc-ink) 5%, transparent)", background: "var(--sc-bg)", position: "relative", zIndex: 10 }}>
+      {showTeam && (<section className="mobilePad" style={{ padding: "96px 0", borderTop: "1px solid color-mix(in srgb, var(--sc-ink) 5%, transparent)", background: "var(--sc-bg)", position: "relative", zIndex: 10 }}>
         <div className="containerWide">
           <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-100px" }} transition={transition} style={{ textAlign: "center", marginBottom: 80 }}>
 
@@ -601,7 +601,7 @@ export default function AboutPageClient({ content }: { content?: AboutPageConten
             ))}
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* 10. TESTIMONIALS SECTION */}
       <section className="mobilePad" style={{ padding: "96px 0", background: "var(--sc-bg)", position: "relative", zIndex: 10 }}>
