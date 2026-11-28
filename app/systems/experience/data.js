@@ -1,3 +1,4 @@
+export const SHOW_PUBLIC_TEAM = false; // Restore team visibility when approved.
 export const asset=n=>n.startsWith('/')||/^https?:/.test(n)?n:`/systems/media/${n}`;
 const item=(id,name,description,image,deliverables)=>[id,name,description,deliverables,image];
 export const groups=[
