@@ -108,7 +108,7 @@ const expansionRoutes = [
   { name: "Republic of Congo", left: 30.0, top: 36.0 },
 ];
 
-const RegionalReach = ({ content, showTeam = true }: { content?: AboutPageContent | null; showTeam?: boolean }) => {
+const RegionalReach = ({ content }: { content?: AboutPageContent | null }) => {
   const rwanda = regionalCountries.find((item) => item.name === "Rwanda")!;
 
   const curvedPath = (to: { left: number; top: number }, curve = 10) => {
@@ -348,7 +348,13 @@ const RegionalReach = ({ content, showTeam = true }: { content?: AboutPageConten
   );
 };
 
-export default function AboutPageClient({ content }: { content?: AboutPageContent | null }) {
+export default function AboutPageClient({
+  content,
+  showTeam = true,
+}: {
+  content?: AboutPageContent | null;
+  showTeam?: boolean;
+}) {
   const activeTimeline = content?.timeline?.length
     ? content.timeline.map((item) => ({
         year: item.year || "",
