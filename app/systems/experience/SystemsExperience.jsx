@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { X, ChevronLeft, ChevronRight, ArrowUp } from 'lucide-react';
 import { asset } from './data.js';
 import { Header, Footer, PageHero, ProjectStories, FinalCTA, NotFound, Button } from './ui.jsx';
-import { Home, ServicesPage, ServiceDetail, IndustriesPage, IndustryDetail, ProjectsPage, ProjectDetail, About, InsightsPage, ArticlePage, Careers } from './pages.jsx';
+import { Home, ServicesPage, ServiceDetail, IndustriesPage, IndustryDetail, ProjectsPage, ProjectDetail, About, InsightsPage, ArticlePage, Careers, ProductsPage, TechnologyPage } from './pages.jsx';
 import { Contact } from './contact.jsx';
 import { Testimonials } from './motion.jsx';
 function Dialog({
@@ -62,7 +62,7 @@ export default function SystemsExperience({
   }, []);
   const page = route === '' ? <Home reviews={reviews} onFilm={() => setModal({
     type: 'film'
-  })} /> : route === 'services' ? <ServicesPage /> : route.startsWith('services/') ? <ServiceDetail id={route.split('/')[1]} /> : route === 'industries' ? <IndustriesPage /> : route.startsWith('industries/') ? <IndustryDetail id={route.split('/')[1]} /> : route === 'projects' ? <ProjectsPage /> : route.startsWith('projects/') ? <ProjectDetail id={route.split('/')[1]} onGallery={(images, index) => setModal({
+  })} /> : route === 'products' ? <ProductsPage /> : route === 'technology' ? <TechnologyPage /> : route === 'services' ? <ServicesPage /> : route.startsWith('services/') ? <ServiceDetail id={route.split('/')[1]} /> : route === 'industries' ? <IndustriesPage /> : route.startsWith('industries/') ? <IndustryDetail id={route.split('/')[1]} /> : route === 'projects' ? <ProjectsPage /> : route.startsWith('projects/') ? <ProjectDetail id={route.split('/')[1]} onGallery={(images, index) => setModal({
     type: 'gallery',
     images,
     index
