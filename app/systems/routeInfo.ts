@@ -2,6 +2,8 @@ import type {Metadata} from 'next';
 import {services,industries,projects,articles} from './experience/data.js';
 const mainPages:Record<string,[string,string]>={
  '':['Software Development & Digital Systems in Kigali, Rwanda','IMVO Systems is a Kigali-based technology practice developing websites, web and mobile apps, custom software, business platforms and practical AI automation.'],
+ products:['Our Systems','Explore digital platforms and connected business systems from IMVO Systems.'],
+ technology:['Our Technology','Explore the technology and engineering practices behind IMVO Systems.'],
  services:['Services','Explore product design, web and mobile development, enterprise integration, cloud, AI and support from IMVO Systems.'],
  industries:['Industries','Useful technology for commerce, hospitality, property, education, healthcare and the organisations behind them.'],
  projects:['Projects','Selected IMVO product directions, connected platforms and demonstration concepts.'],
