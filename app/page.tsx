@@ -7,7 +7,7 @@ import type { HomePageContent } from "@/sanity/types/siteContent";
 import type { StudioReview } from "./studio-canvas/StudioTestimonials";
 
 export const revalidate = 300;
-const SHOW_PUBLIC_TEAM = false; // Temporary public visibility switch; restore to true when approved.
+const SHOW_PUBLIC_TEAM = true; // Restore original public team visibility.
 
 export default async function HomePage() {
   const [content, featuredProjects, allProjects, structuredTeam, controls, structuredReviews, aboutContent] = await Promise.all([
