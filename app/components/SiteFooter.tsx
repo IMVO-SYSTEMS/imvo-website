@@ -135,7 +135,7 @@ export default function SiteFooter({
               <Link href="/" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
                 Studio
               </Link>
-              <Link href="/systems" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
+              <Link href="https://systems.imvogroup.com/" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
                 Systems
               </Link>
               <Link href="/domicile" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>

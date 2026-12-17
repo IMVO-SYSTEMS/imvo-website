@@ -15,9 +15,9 @@ const studioNav = [
 ];
 
 const systemsNav = [
-  { label: "Capabilities", href: "/systems#capabilities" },
-  { label: "Approach", href: "/systems#approach" },
-  { label: "Contact", href: "/systems#contact" },
+  { label: "Capabilities", href: "https://systems.imvogroup.com/#capabilities" },
+  { label: "Approach", href: "https://systems.imvogroup.com/#approach" },
+  { label: "Contact", href: "https://systems.imvogroup.com/contact/" },
 ];
 
 type SiteHeaderProps = {
@@ -388,7 +388,7 @@ export default function SiteHeader({
                 />
               </Link>
               <span style={{ width: 1, height: 20, background: foreground, opacity: 0.2 }} />
-              <Link href="/systems" onClick={closeMenu} aria-label="IMVO Systems">
+              <Link href="https://systems.imvogroup.com/" onClick={closeMenu} aria-label="IMVO Systems">
                 <img
                   src="/brand/imvo-systems.svg"
                   alt="IMVO Systems"

@@ -31,7 +31,7 @@ export default function PracticeSwitcher({
       </Link>
 
       <Link
-        href="/systems"
+        href="https://systems.imvogroup.com/"
         className={`${styles.link} ${isSystems ? styles.active : ""}`}
         aria-current={isSystems ? "page" : undefined}
         aria-label="IMVO Systems"
