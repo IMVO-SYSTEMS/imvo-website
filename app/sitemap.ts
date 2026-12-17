@@ -28,7 +28,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/services/consultancy`, changeFrequency: "monthly", priority: 0.86 },
     { url: `${siteUrl}/services/site-coordination`, changeFrequency: "monthly", priority: 0.86 },
     { url: `${siteUrl}/domicile`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${siteUrl}/systems`, changeFrequency: "weekly", priority: 0.92 },
     { url: `${siteUrl}/systems/services`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${siteUrl}/systems/industries`, changeFrequency: "monthly", priority: 0.84 },
     { url: `${siteUrl}/systems/projects`, changeFrequency: "monthly", priority: 0.86 },
@@ -57,6 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-  const extraSystemsRoutes: MetadataRoute.Sitemap = systemsRoutes.map(route=>`/systems${route?"/"+route:""}`).filter(route=>!hiddenRoutes.has(route)&&!coreRoutes.some(entry=>new URL(entry.url).pathname===route)).map(route=>({url:`${siteUrl}${route}`,changeFrequency:"monthly" as const,priority:0.7}));
+  const extraSystemsRoutes: MetadataRoute.Sitemap = systemsRoutes.filter(Boolean).map(route=>`/systems${route?"/"+route:""}`).filter(route=>!hiddenRoutes.has(route)&&!coreRoutes.some(entry=>new URL(entry.url).pathname===route)).map(route=>({url:`${siteUrl}${route}`,changeFrequency:"monthly" as const,priority:0.7}));
   return [...coreRoutes,...projectRoutes,...extraSystemsRoutes];
 }
