@@ -8,7 +8,7 @@ import { mergeCmsMetadata } from "@/app/lib/cmsMetadata";
 import type { AboutPageContent } from "@/sanity/types/siteContent";
 
 export const revalidate = 300;
-const SHOW_PUBLIC_TEAM = false; // Temporary public visibility switch; restore to true when approved.
+const SHOW_PUBLIC_TEAM = true; // Restore original public team visibility.
 
 const fallbackMetadata: Metadata = {
   title: "About",
