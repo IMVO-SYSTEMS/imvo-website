@@ -1,3 +1,4 @@
+import FestiveHome from "./FestiveHome";
 import { archivedAboutTestimonials } from "./about/archivedTestimonials";
 import StudioCanvas from "./studio-canvas/StudioCanvas";
 import { getHomePageContent, getAboutPageContent } from "@/sanity/lib/siteContent";
@@ -32,5 +33,5 @@ export default async function HomePage() {
         quote:r.text!,author:r.author!,role:r.role,company:r.company,source:r.source
       }));
   const resolvedReviews = reviews.length ? reviews : archivedAboutTestimonials.map(r=>({quote:r.text,author:r.author,source:r.date==="Client Review"?"Archived About page":r.date}));
-  return <StudioCanvas content={resolvedContent} projects={allProjects} featuredProjects={featuredProjects} controls={SHOW_PUBLIC_TEAM ? controls : { ...controls, showTeam: false }} reviews={resolvedReviews} />;
+  return <><StudioCanvas content={resolvedContent} projects={allProjects} featuredProjects={featuredProjects} controls={SHOW_PUBLIC_TEAM ? controls : { ...controls, showTeam: false }} reviews={resolvedReviews} /><FestiveHome /></>;
 }
